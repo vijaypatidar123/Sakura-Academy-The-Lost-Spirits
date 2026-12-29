@@ -1,0 +1,17 @@
+{
+  "name": "sakura-academy",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tests/release.mjs && node tests/solve.mjs && node tests/physics.mjs && node tests/platform.mjs && node tests/audio.mjs",
+    "test": "npm run build && npm run check && node tests/browser.mjs && node tests/layout.mjs && node tests/navigation.mjs && node tests/loops.mjs && node tests/fit.mjs && node tests/resize.mjs",
+    "test:webkit": "node tests/browser.mjs webkit && node tests/navigation.mjs webkit && node tests/loops.mjs webkit && node tests/compatibility.mjs webkit && node tests/fit.mjs webkit && node tests/resize.mjs webkit",
+    "test:screens": "node tests/fit.mjs chromium --sweep && node tests/fit.mjs webkit --sweep",
+    "test:youtube": "node tests/youtube.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "prettier": "3.8.1"
+  }
+}
